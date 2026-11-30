@@ -1,7 +1,7 @@
 # Diffusion Priors for Plasma Tomography
 
 Official code for *Diffusion Priors for Plasma Tomography: Bayesian Data-Driven Methods Applied to SXR Reconstruction*,
-D. Hamm\*, Y. Haouchat\*, C. Theiler, M. Unser.
+D. Hamm\*, Y. Haouchat\*, C. Theiler.
 
 A diffusion model is trained as a prior on plasma emissivity profiles and used for posterior sampling
 with DiffPIR, giving a reconstruction and an uncertainty map for any diagnostic geometry.
@@ -40,8 +40,7 @@ See [`tutorial.ipynb`](tutorial.ipynb) for a complete example, and [`reproduce/`
 @article{hamm2026diffusion,
   title   = {Diffusion Priors for Plasma Tomography: Bayesian Data-Driven
              Methods Applied to SXR Reconstruction},
-  author  = {Hamm, Daniele and Haouchat, Youssef and Theiler, Christian
-             and Unser, Michael},
+  author  = {Hamm, Daniele and Haouchat, Youssef and Theiler, Christian},
   year    = {2026},
 }
 ```
