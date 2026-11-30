@@ -4,7 +4,7 @@ Bayesian data-driven reconstruction of plasma emissivity profiles from
 tomographic measurements, using diffusion models as learned priors
 (DiffPIR posterior sampling and its equilibrium-informed DiffRD variant).
 
-Reference: D. Hamm*, Y. Haouchat*, C. Theiler, M. Unser,
+Reference: D. Hamm*, Y. Haouchat*, C. Theiler,
 "Diffusion Priors for Plasma Tomography: Bayesian Data-Driven Methods
 Applied to SXR Reconstruction".
 """
