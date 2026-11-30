@@ -1,7 +1,7 @@
 """Retrain the diffusion prior (paper Sec. "Training"; checkpoint data/prior_sxr.pth).
 
 Same setup as the paper run (original ``run_diffusion.py`` + ``utils.py``):
-TinyUNet noise predictor (318,764 parameters), DDPM with T=1000 linear betas in
+TinyUNet noise predictor (218,764 trainable parameters), DDPM with T=1000 linear betas in
 [1e-4, 2e-2], epsilon-prediction MSE loss, Adam lr 1e-3, batch size 512, shuffled
 1e5 training profiles (120x40, float32). The paper checkpoint is the one after
 epoch index 2193 (i.e. 2194 epochs; the original run was stopped manually),

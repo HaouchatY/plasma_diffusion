@@ -36,6 +36,20 @@ python reproduce/01_train/train.py
 
 Results are written to `reproduce/results/`, figures and tables to `reproduce/figures/`.
 
+## Network
+
+![TinyUNet](unet.svg)
+
+The prior is a small time-conditioned U-Net (`plasma_diffusion/model.py`, 218,764 trainable
+parameters) that predicts the noise ε added to a 120×40 profile at diffusion step t.
+It has three resolution levels (120×40 → 60×20 → 30×10) plus a 15×5 bottleneck.
+Each block is three 3×3 convolutions with GroupNorm and SiLU. Downsampling uses strided
+4×4 convolutions, upsampling uses transposed convolutions, and skip connections concatenate
+encoder and decoder features. The step t enters through a fixed sinusoidal embedding,
+mapped by a small MLP to one value per channel and added to the input of every block.
+Training: DDPM with T = 1000 linear β ∈ [10⁻⁴, 2·10⁻²], MSE loss on ε, Adam (lr 10⁻³),
+batch size 512.
+
 ## Structure
 
 ```

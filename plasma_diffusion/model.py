@@ -1,6 +1,6 @@
 """Noise-prediction network for the diffusion prior.
 
-A small time-conditioned U-Net (~300k parameters) that predicts the noise
+A small time-conditioned U-Net (~220k trainable parameters) that predicts the noise
 component of a corrupted emissivity profile. The architecture is intentionally
 lightweight: TCV soft X-ray profiles are 120 x 40 images, and a compact model
 is sufficient to learn an expressive prior while keeping posterior sampling
