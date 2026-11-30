@@ -19,3 +19,4 @@ runs/
 # reproduction outputs
 reproduce/results/
 reproduce/figures/
+reproduce/data/sxr_training_profiles.npz

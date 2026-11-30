@@ -27,13 +27,20 @@ python reproduce/05_tables/make_tables.py
 python reproduce/05_tables/uq_statistics.py
 ```
 
+To retrain the prior, download the training set ([Zenodo](https://doi.org/10.5281/zenodo.24686375)):
+
+```bash
+curl -L -o reproduce/data/sxr_training_profiles.npz https://zenodo.org/records/24686375/files/sxr_training_profiles.npz
+python reproduce/01_train/train.py
+```
+
 Results are written to `reproduce/results/`, figures and tables to `reproduce/figures/`.
 
 ## Structure
 
 ```
 00_prepare/          regenerate the inputs in data/ (optional)
-01_train/            train the prior (optional, training set not included)
+01_train/            train the prior (optional)
 02_phantom_studies/  experiments on the 1000 test phantoms
 03_real_data/        experimental TCV shots
 04_figures/          one script per figure

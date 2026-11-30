@@ -7,8 +7,8 @@ with environment variables so that large outputs can live outside the repo:
                      (default: reproduce/results)
     PD_FIGURES_DIR   where regenerated figures/tables are written
                      (default: reproduce/figures)
-    PD_TRAIN_DIR     directory of the 1e5 training profiles sxr_sample_{i}.npy
-                     (only needed to retrain the prior)
+    PD_TRAIN_SET     the 1e5 training profiles, sxr_training_profiles.npz
+                     (default: reproduce/data; only needed to retrain the prior)
 """
 import os
 from pathlib import Path
@@ -19,7 +19,8 @@ DATA = ROOT / "data"
 
 RESULTS = Path(os.environ.get("PD_RESULTS_DIR", ROOT / "results"))
 FIGURES = Path(os.environ.get("PD_FIGURES_DIR", ROOT / "figures"))
-TRAIN_DIR = Path(os.environ["PD_TRAIN_DIR"]) if "PD_TRAIN_DIR" in os.environ else None
+TRAIN_SET = Path(os.environ.get("PD_TRAIN_SET", DATA / "sxr_training_profiles.npz"))
+TRAIN_SET_URL = "https://zenodo.org/records/24686375/files/sxr_training_profiles.npz"  # doi:10.5281/zenodo.24686375
 
 CHECKPOINT = REPO / "data" / "prior_sxr.pth"   # = fusion_epoch_2193.pth used in the paper
 

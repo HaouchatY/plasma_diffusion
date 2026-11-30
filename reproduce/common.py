@@ -54,6 +54,15 @@ def load_test_set(indices=None):
     return x, psi
 
 
+def load_training_profiles(n=None):
+    """The first ``n`` (default: all 1e5) training profiles, (n, H, W) float32."""
+    if not cfg.TRAIN_SET.exists():
+        sys.exit(f"{cfg.TRAIN_SET} not found: download it with\n"
+                 f"  curl -L -o {cfg.TRAIN_SET} {cfg.TRAIN_SET_URL}")
+    x = np.load(cfg.TRAIN_SET)["profiles"]
+    return x if n is None else x[:n]
+
+
 def measurements(diag: str, sigma: float, indices=None):
     """Noisy synthetic data y_i = A x_i + sigma * n_i with the fixed noise draws n_i.
 
